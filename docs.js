@@ -6,7 +6,7 @@
 const ENTIDADES = {
   registraduria: {
     nombre: 'Registraduría Nacional del Estado Civil',
-    canal: 'form', url: 'https://www.registraduria.gov.co/?page=PQRSD-Servicio-al-Colombiano',
+    canal: 'form', url: 'https://www.registraduria.gov.co/',
     rol: { es: 'Expide la cédula y la tarjeta de identidad', en: 'Issues ID cards' }
   },
   cancilleria: {
@@ -51,11 +51,11 @@ const ENTIDADES = {
 };
 
 const PORTALES = {
-  vigencia: { nombre: 'Registraduría — Certificado de vigencia de la cédula', url: 'https://certvigenciacedula.registraduria.gov.co/', alt: 'https://www.registraduria.gov.co/',
-    ruta: { es: 'Si no abre: registraduria.gov.co → Cédulas → Certificado de vigencia', en: 'If it fails: registraduria.gov.co → Cédulas → Certificado de vigencia' },
+  vigencia: { nombre: 'Registraduría — Certificado de vigencia de la cédula', url: 'https://www.registraduria.gov.co/', buscar: 'certificado de vigencia de la cédula Registraduría',
+    ruta: { es: 'En la página de la Registraduría toca Cédulas → Certificado de vigencia. Si no lo ves, usa Buscar enlace actual', en: 'On the Registraduría site tap Cédulas → Certificado de vigencia, or use Find current link' },
     pide: { es: 'Número de cédula y fecha de expedición', en: 'ID number and issue date' },
     mira: { es: 'Que diga VIGENTE y que el lugar y la fecha de expedición coincidan con el documento', en: 'It must say VIGENTE and the issue place/date must match' } },
-  estadoDoc: { nombre: 'Registraduría — Estado del documento', url: 'https://www.registraduria.gov.co/',
+  estadoDoc: { nombre: 'Registraduría — Estado del documento', url: 'https://www.registraduria.gov.co/', buscar: 'consultar estado documento tarjeta de identidad Registraduría',
     ruta: { es: 'En registraduria.gov.co entra a Cédulas / Tarjeta de identidad → Consulta estado del documento', en: 'On registraduria.gov.co go to Cédulas → document status' },
     pide: { es: 'Número del documento', en: 'Document number' },
     mira: { es: 'Que el documento exista y su estado', en: 'That the document exists and its status' } },
