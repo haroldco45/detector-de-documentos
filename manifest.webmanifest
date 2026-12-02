@@ -1,0 +1,15 @@
+{
+  "name": "Detector de Documentos",
+  "short_name": "Detector",
+  "description": "Coteja cédulas, pasaportes, diplomas y tarjetas profesionales con las entidades oficiales de Colombia y envía un derecho de petición si salen falsos.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1324",
+  "theme_color": "#0b1324",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

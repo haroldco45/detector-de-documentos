@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detector de Documentos — Vibras Positivas HM</title>
+<meta name="description" content="Revisa cédulas, pasaportes, diplomas, actas de grado y tarjetas profesionales contra las bases de datos oficiales de Colombia y, si salen falsos, envía un derecho de petición a todas las entidades a la vez.">
+<meta name="theme-color" content="#0b1324">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Detector de Documentos — ¿Ese documento es real?">
+<meta property="og:description" content="Cédulas, pasaportes, diplomas, actas de grado y tarjetas profesionales: cotéjalos con las entidades oficiales y pide verificación con un solo derecho de petición.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Detector de Documentos</b><small data-i18n="tagline"></small></div>
+  <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  <div class="stepper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<section id="hero" class="hero">
+  <div id="slides" class="slides"></div>
+  <div class="grid-bg"></div><div class="beam"></div>
+  <div class="hero-in">
+    <p class="kicker" data-i18n="heroKicker"></p>
+    <h1 data-i18n="heroTitle"></h1>
+    <p class="lead" data-i18n="heroText"></p>
+    <div class="cta"><button id="btnStart" class="btn big" data-i18n="start"></button><button id="btnGuia" class="btn ghost" data-i18n="guide"></button></div>
+    <dl class="stats"><div><dt id="statDocs">0</dt><dd data-i18n="statDocs"></dd></div><div><dt id="statPortales">0</dt><dd data-i18n="statPortales"></dd></div><div><dt>0</dt><dd data-i18n="statNube"></dd></div></dl>
+  </div>
+</section>
+
+<main>
+  <section id="s1" class="step" hidden>
+    <p class="eyebrow">01 · <span data-i18n="s1"></span></p><h2 data-i18n="s1t"></h2>
+    <div id="tipos" class="tipos"></div>
+  </section>
+
+  <section id="s2" class="step" hidden>
+    <p class="eyebrow">02 · <span data-i18n="s2"></span></p><h2><span data-i18n="s2t"></span> <em id="docNombre"></em></h2>
+    <div class="cols">
+      <div class="panel">
+        <input id="foto" type="file" accept="image/*,application/pdf" capture="environment" multiple hidden>
+        <div id="fotos" class="fotos"></div>
+        <button id="btnFoto" class="btn" data-i18n="photo"></button>
+        <button id="btnReverso" class="btn ghost" data-i18n="reverse" hidden></button>
+        <p class="hint" data-i18n="photoHint"></p>
+      </div>
+      <div class="panel">
+        <div id="campos" class="campos"></div>
+        <label class="full"><span data-i18n="contexto"></span><input id="contexto" data-i18n-ph="contextoPh"></label>
+        <label class="ck"><input id="publico" type="checkbox"><span data-i18n="publico"></span></label>
+      </div>
+    </div>
+    <button id="btnAnalizar" class="btn big" data-i18n="analizar"></button>
+  </section>
+
+  <section id="s3" class="step" hidden>
+    <p class="eyebrow">03 · <span data-i18n="s3"></span></p><h2 data-i18n="s3t"></h2>
+    <ul id="local" class="local"></ul>
+    <h3 class="sub" data-i18n="manual"></h3><p id="senalesT" class="hint"></p>
+    <div id="senales" class="chips"></div>
+  </section>
+
+  <section id="s4" class="step" hidden>
+    <p class="eyebrow">04 · <span data-i18n="s4"></span></p><h2 data-i18n="s4t"></h2>
+    <p class="nota" data-i18n="s4note"></p>
+    <div id="oficial" class="portales"></div>
+    <button id="btnVer" class="btn big" data-i18n="ver"></button>
+  </section>
+
+  <section id="s5" class="step" hidden>
+    <p class="eyebrow">05 · <span data-i18n="s5"></span></p>
+    <div id="veredicto" class="veredicto"></div>
+    <div class="cta"><button id="btnPeticion" class="btn big" data-i18n="s6"></button><button id="btnGuardar" class="btn ghost" data-i18n="guardar"></button><button id="btnNueva" class="btn ghost" data-i18n="nueva"></button></div>
+  </section>
+
+  <section id="s6" class="step" hidden>
+    <p class="eyebrow">06 · <span data-i18n="s6"></span></p><h2 data-i18n="s6t"></h2>
+    <div class="cols">
+      <div class="panel" id="yo">
+        <label><span data-i18n="tuNombre"></span><input id="yo_nombre" autocomplete="name"></label>
+        <label><span data-i18n="tuCedula"></span><input id="yo_cedula" inputmode="numeric"></label>
+        <label><span data-i18n="tuCorreo"></span><input id="yo_correo" type="email" autocomplete="email"></label>
+        <label><span data-i18n="tuTel"></span><input id="yo_tel" type="tel" autocomplete="tel"></label>
+        <label><span data-i18n="tuCiudad"></span><input id="yo_ciudad"></label>
+      </div>
+      <div class="panel">
+        <h3 class="sub" data-i18n="destinatarios"></h3>
+        <div id="dest" class="dests"></div>
+        <div class="row"><input id="otro" type="email" data-i18n-ph="otroCorreo"><button id="btnAgregar" class="btn ghost" data-i18n="agregar"></button></div>
+      </div>
+    </div>
+    <textarea id="texto" class="texto" rows="22" spellcheck="true"></textarea>
+    <div class="cta wrap">
+      <button id="btnEnviar" class="btn big" data-i18n="enviarTodos"></button>
+      <button id="btnCompartir" class="btn" data-i18n="compartir"></button>
+      <button id="btnCopiarTexto" class="btn ghost" data-i18n="copiarTexto"></button>
+      <button id="btnPDF" class="btn ghost" data-i18n="imprimir"></button>
+    </div>
+    <div id="forms" class="forms"></div>
+  </section>
+
+  <section id="guia" class="step guia">
+    <p class="eyebrow" data-i18n="guide"></p><h2 data-i18n="guiaT"></h2>
+    <div id="guiaLista"></div>
+    <h3 class="sub" data-i18n="leyT"></h3>
+    <ul class="ley">
+      <li><b>Constitución, art. 23</b> — derecho de petición.</li>
+      <li><b>Ley 1755 de 2015</b> — 15 días hábiles para responder; 10 si se piden documentos o información.</li>
+      <li><b>Código Penal, arts. 286 a 296</b> — falsedad en documentos públicos y privados, uso de documento falso y falsedad personal.</li>
+      <li><b>Ley 1581 de 2012</b> — protección de datos personales.</li>
+      <li><b>MinEducación</b> — el SNIES no certifica títulos de personas; la verificación la hace la institución que lo expidió.</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <div class="hist-h"><h2 data-i18n="historial"></h2><button id="btnBorrar" class="btn ghost" data-i18n="borrar"></button></div>
+    <ul id="hist" class="hist"></ul>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="privacidad"></p>
+  <p><b>Vibras Positivas HM</b> · Caucasia, Antioquia · <a href="https://wa.me/573117700431" target="_blank" rel="noopener">WhatsApp 311 770 0431</a></p>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="vendor/jsQR.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="checks.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
