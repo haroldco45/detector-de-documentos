@@ -1,12 +1,12 @@
 /* Detector de Documentos — catálogo de documentos, portales oficiales y entidades.
-   Vibras Positivas HM. Revisado: 2 dic 2026.
+   Vibras Positivas HM. Revisado: 2 dic 2026 (enlaces de la Registraduría actualizados).
    Nota: ninguna entidad colombiana ofrece una API pública para cotejar documentos de terceros.
    La app hace controles locales y guía la consulta en el portal oficial de cada entidad. */
 
 const ENTIDADES = {
   registraduria: {
     nombre: 'Registraduría Nacional del Estado Civil',
-    canal: 'form', url: 'https://wsp.registraduria.gov.co/contactenos/',
+    canal: 'form', url: 'https://www.registraduria.gov.co/?page=PQRSD-Servicio-al-Colombiano',
     rol: { es: 'Expide la cédula y la tarjeta de identidad', en: 'Issues ID cards' }
   },
   cancilleria: {
@@ -51,10 +51,12 @@ const ENTIDADES = {
 };
 
 const PORTALES = {
-  vigencia: { nombre: 'Registraduría — Certificado de vigencia de la cédula', url: 'https://wsp.registraduria.gov.co/certificado/',
+  vigencia: { nombre: 'Registraduría — Certificado de vigencia de la cédula', url: 'https://certvigenciacedula.registraduria.gov.co/', alt: 'https://www.registraduria.gov.co/',
+    ruta: { es: 'Si no abre: registraduria.gov.co → Cédulas → Certificado de vigencia', en: 'If it fails: registraduria.gov.co → Cédulas → Certificado de vigencia' },
     pide: { es: 'Número de cédula y fecha de expedición', en: 'ID number and issue date' },
     mira: { es: 'Que diga VIGENTE y que el lugar y la fecha de expedición coincidan con el documento', en: 'It must say VIGENTE and the issue place/date must match' } },
-  estadoDoc: { nombre: 'Registraduría — Estado del documento', url: 'https://wsp.registraduria.gov.co/estado_docs/documento/consultar/',
+  estadoDoc: { nombre: 'Registraduría — Estado del documento', url: 'https://www.registraduria.gov.co/',
+    ruta: { es: 'En registraduria.gov.co entra a Cédulas / Tarjeta de identidad → Consulta estado del documento', en: 'On registraduria.gov.co go to Cédulas → document status' },
     pide: { es: 'Número del documento', en: 'Document number' },
     mira: { es: 'Que el documento exista y su estado', en: 'That the document exists and its status' } },
   policia: { nombre: 'Policía Nacional — Antecedentes judiciales', url: 'https://antecedentes.policia.gov.co:7005/WebJudicial/',

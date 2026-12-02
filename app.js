@@ -157,8 +157,8 @@
       const p = PORTALES[k], r = S.oficial[k] || 'pend';
       return `<article class="portal" style="--d:${i * 60}ms">
         <header><span class="n">${i + 1}</span><h4>${esc(p.nombre)}</h4></header>
-        <p><b>${t('pide')}:</b> ${esc(L(p.pide))}</p><p><b>${t('mira')}:</b> ${esc(L(p.mira))}</p>
-        <div class="acc"><button class="ghost" data-copy="${k}">${t('copiar')}</button>${p.url ? `<a class="btn" href="${p.url}" target="_blank" rel="noopener noreferrer">${t('abrir')}</a>` : ''}</div>
+        <p><b>${t('pide')}:</b> ${esc(L(p.pide))}</p><p><b>${t('mira')}:</b> ${esc(L(p.mira))}</p>${p.ruta ? `<p class="ruta">${esc(L(p.ruta))}</p>` : ''}
+        <div class="acc"><button class="ghost" data-copy="${k}">${t('copiar')}</button>${p.url ? `<a class="btn" href="${p.url}" target="_blank" rel="noopener noreferrer">${t('abrir')}</a>` : ''}${p.alt ? `<a class="btn ghost" href="${p.alt}" target="_blank" rel="noopener noreferrer">${S.lang === 'en' ? 'Main site' : 'Página principal'}</a>` : ''}</div>
         <div class="res" data-k="${k}">${[['ok', 'rCoincide'], ['bad', 'rNo'], ['miss', 'rNoAparece'], ['pend', 'rPend']].map(([v, l]) => `<button class="${r === v ? 'on ' : ''}v-${v}" data-v="${v}">${t(l)}</button>`).join('')}</div>
       </article>`;
     }).join('');
